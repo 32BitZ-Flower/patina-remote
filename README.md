@@ -12,9 +12,8 @@ account.
 - Privacy: <https://patina.flower.io.vn/en/privacy/>
 - Support: <https://patina.flower.io.vn/en/support/>
 
-This repository holds only this page and the release files. The current release is **0.2.8**. Version **0.2.9** is
-in testing on TestFlight and Google Play internal testing. Features marked **(0.2.9)** are only in that test build
-for now.
+This repository holds only this page and the release files. The current release is **0.2.9**. Features marked
+**(0.2.9)** are new in it. On iPhone and iPad it is on TestFlight, on Android also in Google Play internal testing.
 
 ## Contents
 
@@ -168,8 +167,7 @@ The apps are in English, Vietnamese, German, French, Spanish, Japanese, Korean a
 | App lock | Yes | Yes | Yes | – | – |
 | Updates | Download by hand | TestFlight | By hand (APK) or Play | Download by hand | apt / by hand |
 
-The Mac, Windows and Linux 0.2.9 builds are not on the Releases page yet. Their 0.2.9 features arrive with the next
-release.
+The Mac, Windows and Linux 0.2.9 builds are on the Releases page.
 
 ### Servers
 
@@ -177,10 +175,16 @@ VNC servers need nothing from us. For PRP, the computer you connect to runs the 
 
 | Computer | Server | Where to get it |
 |---|---|---|
-| Linux, x86_64 or arm64, X11 or Wayland (wlroots desktops; GNOME and KDE through the desktop portal) | `patina-server` | Releases: `.deb` or `.tar.gz` |
+| Linux, x86_64 or arm64, X11 or Wayland (wlroots desktops; GNOME and KDE through the desktop portal, **(0.2.9)**) | `patina-server` | Releases: `.deb` or `.tar.gz` |
 | Mac | Built into the Mac app | Turn on Share this computer |
 | Windows 11 | Built into the Windows app | Turn on Share this computer |
 | Linux desktop | Also built into the Linux app | Turn on Share this computer |
+
+On GNOME and KDE (Wayland) the server captures the screen through xdg-desktop-portal and detects this by itself
+**(0.2.9)**. The first time it starts, the computer asks once: choose Share and turn on "Allow Remote Interaction".
+The choice is remembered. Someone has to be signed in: the Wayland login screen itself is not served. sway, labwc and
+other wlroots desktops need no question, and Xorg sessions work as before. The server (`.deb`, `.tar.gz`) and the
+AppImage's share helper need `libpipewire-0.3`; see [Linux server](#linux-server).
 
 There is no separate server download for Mac or Windows. The server listens on UDP 7300. Keep that port on your
 home network or a VPN; do not open it to the internet. Setup steps: <https://patina.flower.io.vn/en/server/>.
@@ -222,6 +226,9 @@ curl -fsSL https://patina.flower.io.vn/install.cmd -o install.cmd && install.cmd
 # Windows (PowerShell)
 irm https://patina.flower.io.vn/install.ps1 | iex
 ```
+
+For the Linux server the script also checks that `libpipewire-0.3` is installed (the server will not start without
+it) and tells you what to install if it is missing.
 
 To download and check the files without installing anything, add `--dry-run`
 (`bash -s -- --dry-run`). Read the script first if you like:
@@ -287,12 +294,18 @@ patina-server status                                        # port, pin, encoder
 patina-server pair                                          # QR code for the app; no password in it
 ```
 
+The `.deb` pulls in `libpipewire-0.3` for you. On GNOME or KDE with Wayland, the first start asks once at the computer
+(Share, and "Allow Remote Interaction"); the server then waits until you answer and remembers the choice.
+
 As with the app, use `apt install`, not `dpkg -i`: apt replaces the old `urp-server` package if it is there.
 
 Run the `systemctl --user` line as your desktop user, not with sudo. The server runs inside your desktop session.
 
 The `.tar.gz` holds the same `patina-server` program for machines where you do not want the package. It has no
-service file, so write one yourself:
+service file, so write one yourself. It also needs the PipeWire library first: `sudo apt install libpipewire-0.3-0t64`
+(Ubuntu 24.04 or newer, Debian 13) or `libpipewire-0.3-0` (older releases), or `sudo dnf install pipewire-libs` on
+Fedora. The AppImage's share helper needs it too.
+
 
 ```sh
 tar xzf patina-server-<version>-<x86_64 or aarch64>-linux.tar.gz
@@ -376,7 +389,10 @@ to the network unless you run the command.
 A server installed from the `.deb` will not overwrite itself. `patina-server update` then tells you which `.deb` to
 get; install it with `sudo apt install ./<file>.deb`.
 
-Test builds made before the public 0.2.7 release cannot verify the update signature. Install 0.2.8 once by hand;
+If the computer has no `libpipewire-0.3`, `patina-server update` refuses the new program at its `--version` check and
+keeps the old one.
+
+Test builds made before the public 0.2.7 release cannot verify the update signature. Install a current release (0.2.9) once by hand;
 later updates then work.
 
 ## Supported systems
@@ -384,7 +400,7 @@ later updates then work.
 - macOS 13 or newer, Apple silicon and Intel
 - iOS and iPadOS 16 or newer (TestFlight)
 - Windows 11, 64-bit
-- Linux x86_64 or arm64 with X11 or Wayland (Debian 12 or newer, Ubuntu 24.04 or newer for the .deb files)
+- Linux x86_64 or arm64 with X11 or Wayland, including GNOME and KDE (Debian 12 or newer, Ubuntu 24.04 or newer for the .deb files)
 - Android 8 or newer, 64-bit ARM
 
 ## Privacy, support and security
