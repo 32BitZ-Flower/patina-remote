@@ -199,6 +199,39 @@ Get the files from the [Releases page](https://github.com/32BitZ-Flower/patina-r
 | Android 8 or newer (64-bit ARM) | `patina-remote-<version>.apk` |
 | Linux server | `patina-server_<version>-1_<amd64 or arm64>.deb`, or `patina-server-<version>-<x86_64 or aarch64>-linux.tar.gz` |
 
+### Install with one command
+
+The install script downloads the latest release from this page. It checks the
+signature on `SHA256SUMS` and the SHA-256 of the file, and stops if either does
+not match. Then it installs the app.
+
+```sh
+# Mac and Linux: the app
+curl -fsSL https://patina.flower.io.vn/install.sh | bash
+
+# Linux: the server
+curl -fsSL https://patina.flower.io.vn/install.sh | bash -s -- --server
+```
+
+```bat
+:: Windows (Command Prompt)
+curl -fsSL https://patina.flower.io.vn/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://patina.flower.io.vn/install.ps1 | iex
+```
+
+To download and check the files without installing anything, add `--dry-run`
+(`bash -s -- --dry-run`). Read the script first if you like:
+[install.sh](https://patina.flower.io.vn/install.sh),
+[install.ps1](https://patina.flower.io.vn/install.ps1).
+
+The signature check uses minisign, OpenSSL 3 or GnuPG, whichever the computer
+has. On Windows the script checks the signature itself. On a Mac with none of
+these tools, it relies on the Developer ID signature and Apple notarization.
+
 ### Mac
 
 1. Unzip `PatinaRemote-<version>-<build>-macOS.zip`.
