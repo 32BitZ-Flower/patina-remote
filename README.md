@@ -12,8 +12,10 @@ account.
 - Privacy: <https://patina.flower.io.vn/en/privacy/>
 - Support: <https://patina.flower.io.vn/en/support/>
 
-This repository holds only this page and the release files. The current release is **0.2.9**. Features marked
-**(0.2.9)** are new in it. On iPhone and iPad it is on TestFlight, on Android also in Google Play internal testing.
+This repository holds only this page and the release files. The current release is **0.2.10**. Features marked
+**(0.2.10)** are new in it, and **(0.2.9)** marks those from the release before. The Mac, Windows and Linux apps, the
+Android `.apk` and the Linux server are 0.2.10 on the Releases page. On iPhone and iPad (TestFlight) and in Google Play
+internal testing the current build is still 0.2.9.
 
 ## Contents
 
@@ -45,6 +47,19 @@ The computers in these pictures are made up.
 ## Features
 
 Not every feature is on every platform. See the [platform table](#platforms).
+
+### New in 0.2.10
+
+In the Windows and Linux apps:
+
+- **(0.2.10)** Files in an SSH session uses the terminal's connection, so it no longer asks for the password a second
+  time. Files opens in its own window, in front.
+- **(0.2.10)** The green dot on a computer card follows the live connections (screen, terminals, Files) and goes away
+  when the last one closes.
+- **(0.2.10)** On Windows, the app tells you when Credential Manager does not keep a saved password, instead of failing
+  silently.
+
+The Linux server has no changes in 0.2.10; it is rebuilt so every file in the release has the same version.
 
 ### View and control a screen
 
@@ -167,7 +182,7 @@ The apps are in English, Vietnamese, German, French, Spanish, Japanese, Korean a
 | App lock | Yes | Yes | Yes | – | – |
 | Updates | Download by hand | TestFlight | By hand (APK) or Play | Download by hand | apt / by hand |
 
-The Mac, Windows and Linux 0.2.9 builds are on the Releases page.
+The Mac, Windows and Linux 0.2.10 builds and the Android `.apk` are on the Releases page.
 
 ### Servers
 
@@ -392,7 +407,7 @@ get; install it with `sudo apt install ./<file>.deb`.
 If the computer has no `libpipewire-0.3`, `patina-server update` refuses the new program at its `--version` check and
 keeps the old one.
 
-Test builds made before the public 0.2.7 release cannot verify the update signature. Install a current release (0.2.9) once by hand;
+Test builds made before the public 0.2.7 release cannot verify the update signature. Install a current release (0.2.10) once by hand;
 later updates then work.
 
 ## Supported systems
