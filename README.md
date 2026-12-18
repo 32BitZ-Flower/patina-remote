@@ -12,10 +12,14 @@ account.
 - Privacy: <https://patina.flower.io.vn/en/privacy/>
 - Support: <https://patina.flower.io.vn/en/support/>
 
-This repository holds only this page and the release files. The current release is **0.2.10**. Features marked
-**(0.2.10)** are new in it, and **(0.2.9)** marks those from the release before. The Mac, Windows and Linux apps, the
-Android `.apk` and the Linux server are 0.2.10 on the Releases page. On iPhone and iPad (TestFlight) and in Google Play
-internal testing the current build is still 0.2.9.
+This repository holds only this page and the release files. The current release is **0.3.0**. Features marked
+**(0.3.0)** are new in it, and **(0.2.9)** marks some from earlier releases. The Mac, Windows (MSI) and Linux apps, the
+Android `.apk` and the Linux server are 0.3.0 on the Releases page, and the Windows app is 0.3.0 in the
+[Microsoft Store](https://apps.microsoft.com/detail/9N7NZNQM76M6). On iPhone and iPad (TestFlight) and in Google Play
+internal testing the current build is still 0.2.x; it will be updated later.
+
+**0.3 and 0.2 do not connect to each other.** Update both the app and the server to 0.3. An app or server that meets a
+0.2 peer says "Update both sides to 0.3" instead of connecting.
 
 ## Contents
 
@@ -48,18 +52,18 @@ The computers in these pictures are made up.
 
 Not every feature is on every platform. See the [platform table](#platforms).
 
-### New in 0.2.10
+### New in 0.3.0
 
-In the Windows and Linux apps:
-
-- **(0.2.10)** Files in an SSH session uses the terminal's connection, so it no longer asks for the password a second
-  time. Files opens in its own window, in front.
-- **(0.2.10)** The green dot on a computer card follows the live connections (screen, terminals, Files) and goes away
-  when the last one closes.
-- **(0.2.10)** On Windows, the app tells you when Credential Manager does not keep a saved password, instead of failing
-  silently.
-
-The Linux server has no changes in 0.2.10; it is rebuilt so every file in the release has the same version.
+- **(0.3.0)** Video is VP9 by default on every platform (libvpx, tuned for screen content: sharp text, low delay).
+- **(0.3.0)** When the computer has a hardware H.264 encoder (NVIDIA NVENC, Intel or AMD VA-API, Raspberry Pi V4L2,
+  Windows Media Foundation, macOS VideoToolbox) and the app decodes H.264 in hardware (iPhone, iPad, most Android
+  phones), the server uses it instead. A server that is too slow for VP9 at the current size switches to its hardware
+  H.264 by itself, for example a Raspberry Pi 4 at 1080p. The status line shows which codec is in use and why.
+- **(0.3.0)** The Mac app decodes VP9 in hardware on Apple-silicon Macs where macOS offers it, and Android uses the
+  phone's hardware VP9 decoder when it has one.
+- **(0.3.0)** The bundled software H.264 codec (OpenH264) is gone. Without a hardware H.264 encoder the server sends
+  VP9.
+- **(0.3.0)** Breaking: 0.3 apps and servers cannot connect to 0.2 ones. Update both sides.
 
 ### View and control a screen
 
@@ -95,8 +99,7 @@ The Linux server has no changes in 0.2.10; it is rebuilt so every file in the re
   password file is not enough to log in. The app refuses a server that falls back from OPAQUE to the older method.
 - The app pins the server's key on first connect and warns if it changes. You can pair with a QR code instead of
   typing the address and key.
-- H.264 video, and HEVC when both sides support it. The server uses a hardware video encoder when the computer has
-  one.
+- VP9 video by default, with hardware H.264 when the computer and the app both have it **(0.3.0)**.
 - Sound from the remote computer (Opus), with a Sound switch.
 - File transfer in both directions, with resume and checksums.
 - A dropped connection reconnects on its own and comes back with the same display and settings.
@@ -169,7 +172,7 @@ The apps are in English, Vietnamese, German, French, Spanish, Japanese, Korean a
 
 | | Mac | iPhone, iPad | Android | Windows | Linux |
 |---|---|---|---|---|---|
-| Get it | Releases (.zip) | TestFlight | Releases (.apk); Play internal testing | Releases (.msi) | Releases (.deb, AppImage) |
+| Get it | Releases (.zip) | TestFlight (0.2.x for now) | Releases (.apk); Play internal testing (0.2.x for now) | Microsoft Store; Releases (.msi) | Releases (.deb, AppImage) |
 | VNC and macOS Screen Sharing | Yes | Yes | Yes | Yes | Yes |
 | PRP | Yes | Yes | Yes | Yes | Yes |
 | SSH terminal | Yes | Yes | Yes | Yes | Yes |
@@ -180,9 +183,9 @@ The apps are in English, Vietnamese, German, French, Spanish, Japanese, Korean a
 | Access when nobody is signed in | – | – | – | Yes | Yes (.deb) |
 | Nearby computers | Yes | Yes | – | – | – |
 | App lock | Yes | Yes | Yes | – | – |
-| Updates | Download by hand | TestFlight | By hand (APK) or Play | Download by hand | apt / by hand |
+| Updates | Download by hand | TestFlight | By hand (APK) or Play | Store updates it; MSI by hand | apt / by hand |
 
-The Mac, Windows and Linux 0.2.10 builds and the Android `.apk` are on the Releases page.
+The Mac, Windows and Linux 0.3.0 builds and the Android `.apk` are on the Releases page.
 
 ### Servers
 
@@ -212,7 +215,7 @@ Get the files from the [Releases page](https://github.com/32BitZ-Flower/patina-r
 | Platform | File |
 |---|---|
 | macOS 13 or newer (Apple silicon and Intel) | `PatinaRemote-<version>-<build>-macOS.zip` |
-| Windows 11 (x64) | `PatinaRemote-<version>-x64.msi` |
+| Windows 11 (x64) | Microsoft Store, or `PatinaRemote-<version>-x64.msi` |
 | Linux x86_64 | `patina-remote_<version>-1_amd64.deb` or `PatinaRemote-<version>-x86_64.AppImage` |
 | Linux arm64 (such as Raspberry Pi) | `patina-remote_<version>-1_arm64.deb` |
 | Android 8 or newer (64-bit ARM) | `patina-remote-<version>.apk` |
@@ -264,7 +267,7 @@ these tools, it relies on the Developer ID signature and Apple notarization.
 
 ### iPhone and iPad
 
-iOS and iPadOS 16 or newer. The app is in beta on TestFlight. The TestFlight link is on the
+iOS and iPadOS 16 or newer. The app is in beta on TestFlight, where the build is still 0.2.x and cannot connect to a 0.3 server until it is updated. The TestFlight link is on the
 [website](https://patina.flower.io.vn). It is not on the App Store yet.
 
 ### Android
@@ -272,11 +275,12 @@ iOS and iPadOS 16 or newer. The app is in beta on TestFlight. The TestFlight lin
 1. Download `patina-remote-<version>.apk` on the phone.
 2. Open it and allow your browser or file manager to install apps when Android asks.
 
-The app is also in Google Play internal testing, which is not public. The APK and the Play build may not update each
+The app is also in Google Play internal testing, which is not public and still has a 0.2.x build. The APK and the Play build may not update each
 other. If Android refuses to install, remove the other copy first.
 
 ### Windows
 
+0. Easiest: get it from the [Microsoft Store](https://apps.microsoft.com/detail/9N7NZNQM76M6). The steps below are for the MSI from Releases.
 1. Run `PatinaRemote-<version>-x64.msi`. It installs for all users and asks for admin rights.
 2. The installer is not code-signed yet, so SmartScreen warns. Check the file against `SHA256SUMS` first. Then choose
    **More info**, then **Run anyway**.
@@ -387,7 +391,8 @@ delete the file and tell us (see [Security](#security-reports)).
 | Android | Install the new APK, or through Play for testers |
 | iPhone and iPad | TestFlight |
 
-The apps do not check for updates by themselves today.
+The apps do not check for updates by themselves today. Updating a 0.2 server to 0.3 means the 0.2 apps can no longer
+connect to it, so update the apps too.
 
 `patina-server update` works like this:
 
@@ -407,7 +412,7 @@ get; install it with `sudo apt install ./<file>.deb`.
 If the computer has no `libpipewire-0.3`, `patina-server update` refuses the new program at its `--version` check and
 keeps the old one.
 
-Test builds made before the public 0.2.7 release cannot verify the update signature. Install a current release (0.2.10) once by hand;
+Test builds made before the public 0.2.7 release cannot verify the update signature. Install a current release (0.3.0) once by hand;
 later updates then work.
 
 ## Supported systems
